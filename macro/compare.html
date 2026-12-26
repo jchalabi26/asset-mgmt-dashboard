@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Growth and Inflation</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+</head>
+<body class="wide themed" data-freq="monthly" data-page="macro-compare">
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="../">Asset Management in the Global Economy</a>
+      <a class="link" href="../">Home</a>
+      <a class="link" href="../yield-curve/">Yield Curve</a>
+      <a class="link" href="./" aria-current="page">Growth and Inflation</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="title-row">
+        <h1>Growth and Inflation Tracker</h1>
+        <label class="country-picker">Country <select id="country"></select></label>
+      </div>
+      <p class="subtitle">Compare countries: nominal GDP growth, real GDP growth and inflation, several countries per chart.</p>
+      <div class="hero-lists">
+        <div>
+          <p class="list-head">On this page</p>
+          <ul class="note intro-list">
+            <li>Nominal GDP growth for the countries you pick, year over year, over each country's full history</li>
+            <li>Real GDP growth for the same countries</li>
+            <li>Inflation in each country's main measure: full (headline) PCE prices for the U.S., consumer prices (CPI) elsewhere</li>
+          </ul>
+        </div>
+        <div>
+          <p class="list-head">How to use</p>
+          <ul class="note intro-list">
+            <li>Use the "Country" menu at the top right to go to a single country's page</li>
+            <li>Click the country buttons above each chart to add or remove countries</li>
+            <li>Press the "Match top chart" button on the lower charts to copy the countries picked on the Nominal GDP chart</li>
+            <li>Hover over either GDP chart to see every country's growth for that quarter on both charts</li>
+            <li>Click and drag across a chart to zoom in on a period; the two GDP charts zoom together, and the inflation chart zooms on its own</li>
+            <li>Double-click a chart to zoom back out</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 class="card-title">Nominal GDP Growth, Full History</h2>
+      <div class="toggle-row"><span class="toggle-label">Countries</span><div class="legend" id="nom-countries"></div></div>
+      <div id="nom-chart" data-height="380"></div>
+      <p class="asof" id="nom-foot"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Real GDP Growth, Full History</h2>
+      <div class="toggle-row"><span class="toggle-label">Countries</span><div class="legend" id="real-countries"></div></div>
+      <div id="real-chart" data-height="380"></div>
+      <p class="asof" id="real-foot"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Inflation, Full History</h2>
+      <div class="toggle-row"><span class="toggle-label">Countries</span><div class="legend" id="infl-countries"></div></div>
+      <div id="infl-chart" data-height="380"></div>
+      <p class="asof" id="infl-foot"></p>
+    </section>
+  </main>
+
+  <p class="foot-note">Note: GDP growth is year over year (each quarter compared with the same quarter a year earlier), so countries can be compared even though their GDP is measured in different currencies.</p>
+  <footer>
+    Sources: Federal Reserve Bank of St. Louis (FRED); Office for National Statistics; Reserve Bank of Australia; Cabinet Office and Statistics Bureau of Japan; Deutsche Bundesbank; INSEE; OECD; Bank for International Settlements. The country pages list each series.
+  </footer>
+
+  <script src="../yield-curve/countries.js"></script>
+  <script src="../yield-curve/yield-curve.js"></script>
+  <script src="macro.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

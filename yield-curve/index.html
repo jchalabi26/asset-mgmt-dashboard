@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yield Curve Tracker</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+</head>
+<body class="wide themed" data-freq="monthly" data-shared-x>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="../">Asset Management in the Global Economy</a>
+      <a class="link" href="../">Home</a>
+      <a class="link" href="./" aria-current="page">Yield Curve</a>
+      <a class="link" href="../macro/">Growth and Inflation</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="title-row">
+        <h1>Yield Curve Tracker</h1>
+        <label class="country-picker">Country <select id="country"></select></label>
+      </div>
+      <p class="subtitle" id="subtitle">U.S. Treasury zero-coupon yields by maturity: nominal (1961 to present) and real, inflation-protected (1999 to present).</p>
+      <div class="hero-lists">
+        <div>
+          <p class="list-head">On this page</p>
+          <ul class="note intro-list" id="intro-note"></ul>
+        </div>
+        <div>
+          <p class="list-head">How to use</p>
+          <ul class="note intro-list" id="howto"></ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="pair" id="curves">
+      <section class="card">
+        <h2 class="card-title">Nominal Yield Curve</h2>
+        <p class="card-sub">Today vs. one year ago</p>
+        <p class="note" id="curve-note">Zero-coupon (spot) yield by maturity, 1 to 30 years.</p>
+        <div class="legend" id="curve-legend"></div>
+        <div id="curve-chart"></div>
+        <p class="asof" id="curve-asof"></p>
+      </section>
+      <section class="card" id="real-curve-card">
+        <h2 class="card-title">Real Yield Curve</h2>
+        <p class="card-sub">Today vs. one year ago</p>
+        <p class="note" id="real-curve-note">TIPS real zero-coupon yield by maturity, 2 to 20 years.</p>
+        <div class="legend" id="real-curve-legend"></div>
+        <div id="real-curve-chart"></div>
+        <p class="asof" id="real-curve-asof"></p>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="nom-title">Nominal Yields, Full History</h2>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div id="chart" data-height="250"></div>
+        <p class="asof" id="nom-foot">Note: yields are represented as monthly averages, shaded bars indicate recessions. Nominal yields are on U.S. Treasury securities. The value at the end of each line is the latest reading.</p>
+      </section>
+      <section class="card" id="real-card">
+        <div class="card-head">
+          <h2 class="card-title" id="real-title">Real Yields, Full History</h2>
+          <div class="legend" id="real-legend"></div>
+        </div>
+        <div id="real-chart" data-height="250"></div>
+        <p class="asof" id="real-foot">Note: real yields are represented as monthly averages, shaded bars indicate recessions. Real yields are on Treasury Inflation-Protected Securities (TIPS) in the United States. The value at the end of each line is the latest reading.</p>
+      </section>
+    </div>
+
+    <div class="stack" id="be-section">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Breakeven Inflation</h2>
+          <div class="legend" id="be-legend"></div>
+        </div>
+        <div id="be-chart" data-height="250"></div>
+        <p class="asof" id="be-foot">Note: breakevens are represented as monthly averages, shaded bars indicate recessions. Breakeven inflation is represented by nominal yields minus real yields (TIPS). The black line is core PCE inflation (excluding food and energy), year over year. The value at the end of each line is the latest reading.</p>
+      </section>
+    </div>
+  </main>
+
+  <p class="foot-note" id="asof">Loading data&hellip;</p>
+  <footer id="sources">
+    Sources: Federal Reserve Board, The U.S. Treasury Yield Curve: 1961 to the Present (Gürkaynak, Sack and Wright; zero-coupon yields SVENY01&ndash;SVENY30) and The TIPS Yield Curve and Inflation Compensation (Gürkaynak, Sack and Wright; zero-coupon real yields TIPSY02&ndash;TIPSY20), federalreserve.gov; Federal Reserve Bank of St. Louis (FRED), core PCE price index PCEPILFE and NBER recession indicator USREC.
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="yield-curve.js"></script>
+  <script src="curve-snapshot.js"></script>
+</body>
+</html>
