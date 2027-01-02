@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growth and Inflation Tracker</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+</head>
+<body class="wide themed" data-freq="monthly" data-page="macro">
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="../">Asset Management in the Global Economy</a>
+      <a class="link" href="../">Home</a>
+      <a class="link" href="../yield-curve/">Yield Curve</a>
+      <a class="link" href="./" aria-current="page">Growth and Inflation</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="title-row">
+        <h1>Growth and Inflation Tracker</h1>
+        <label class="country-picker">Country <select id="country"></select></label>
+      </div>
+      <p class="subtitle" id="subtitle"></p>
+      <div class="hero-lists">
+        <div>
+          <p class="list-head">On this page</p>
+          <ul class="note intro-list" id="intro-note"></ul>
+        </div>
+        <div>
+          <p class="list-head">How to use</p>
+          <ul class="note intro-list" id="howto"></ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stack">
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">Nominal GDP Growth, Full History</h2></div>
+        <div id="nom-chart" data-height="280"></div>
+        <p class="asof" id="nom-foot"></p>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2 class="card-title">Real GDP Growth, Full History</h2></div>
+        <div class="toggle-row" id="lead-row" style="display:none"><span class="toggle-label ind-label">Leading indicator</span><div class="legend ind-legend" id="lead-buttons"></div></div>
+        <div class="toggle-row" id="lag-row" style="display:none"><span class="toggle-label ind-label">Lagging indicator</span><div class="legend ind-legend" id="lag-buttons"></div></div>
+        <div class="toggle-row" id="win-row" style="display:none"><span class="toggle-label ind-label">Window</span><div class="legend" id="win-buttons"></div></div>
+        <div class="toggle-row shift-row" id="shift-row" style="display:none"><span class="toggle-label ind-label">Shift</span>
+          <div class="shift-body"><input type="range" id="shift" step="1" value="0" aria-label="Shift the indicator in months">
+            <span class="shift-text" id="shift-text"></span><span class="corr-text" id="corr-text"></span></div></div>
+        <div id="real-chart" data-height="280"></div>
+        <p class="asof" id="real-foot"></p>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2 class="card-title" id="infl-title">Inflation, Full History</h2></div>
+        <div id="infl-chart" data-height="280"></div>
+        <p class="asof" id="infl-foot"></p>
+      </section>
+    </div>
+  </main>
+
+  <p class="foot-note" id="asof">Loading data&hellip;</p>
+  <footer id="sources"></footer>
+
+  <script src="../yield-curve/countries.js"></script>
+  <script src="../yield-curve/yield-curve.js"></script>
+  <script src="macro.js"></script>
+</body>
+</html>

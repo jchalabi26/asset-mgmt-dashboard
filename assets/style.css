@@ -1,0 +1,205 @@
+:root {
+  --page: #f4f4f1;
+  --card: #ffffff;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --border: rgba(11, 11, 11, 0.10);
+  --accent: #2a78d6;
+  --error: #b42318;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d;
+    --card: #1a1a19;
+    --ink: #ffffff;
+    --ink-2: #c3c2b7;
+    --grid: #2c2c2a;
+    --border: rgba(255, 255, 255, 0.10);
+    --accent: #3987e5;
+    --error: #f97066;
+  }
+}
+
+* { box-sizing: border-box; }
+/* Always reserve the scrollbar's space, so charts drawn before and after the page grows tall get the same width. */
+html { scrollbar-gutter: stable; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+a { color: var(--accent); }
+
+.topnav { background: var(--card); border-bottom: 1px solid var(--border); }
+.topnav-inner { max-width: 1040px; margin: 0 auto; padding: 0 16px; display: flex; gap: 24px; align-items: center; height: 52px; }
+.topnav .brand { font-family: var(--serif); font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; }
+.topnav a.link { color: var(--ink-2); text-decoration: none; font-size: 0.9rem; padding: 15px 0; border-bottom: 2px solid transparent; }
+.topnav a.link:hover { color: var(--ink); }
+.topnav a.link[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; }
+.eyebrow { color: var(--accent); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin: 0 0 8px; }
+h1 { font-family: var(--serif); font-size: 2.1rem; line-height: 1.2; margin: 0 0 8px; }
+.country-picker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.85rem; color: var(--ink-2); }
+.country-picker select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.country-picker select:hover { border-color: var(--muted); }
+[hidden] { display: none !important; } /* so hidden sections stay hidden even with display: grid */
+.subtitle { font-family: var(--serif); font-style: italic; color: var(--ink-2); margin: 0 0 16px; }
+.note { color: var(--ink-2); font-size: 0.9rem; max-width: 70ch; }
+.asof { color: var(--muted); font-size: 0.8rem; font-family: var(--mono); }
+.asof:empty, .foot-note:empty { display: none; } /* captions left blank take no space */
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 24px; }
+.card h2 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 12px; }
+/* Chart section header: a larger title saying what the data is, then a quieter subheader saying which view it is. */
+.card h2.card-title { font-size: 1.45rem; line-height: 1.25; margin: 0 0 12px; }
+.stack .card h2.card-title { margin-bottom: 10px; }
+.card h2.card-title:has(+ .card-sub) { margin-bottom: 0; }
+.card-sub { color: var(--muted); font-size: 0.95rem; font-style: italic; margin: 8px 0 0; }
+.card-sub + .note { margin-top: 20px; color: var(--ink); } /* chart description, under the subheader */
+
+.module-list { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 24px; }
+.module-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; color: var(--ink); text-decoration: none; }
+.module-card:hover { border-color: var(--accent); }
+.module-card h2 { font-family: var(--serif); font-size: 1.2rem; margin: 0 0 6px; }
+.module-card p { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
+
+.legend { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 8px 20px; margin: 0 0 8px; font-size: 0.85rem; color: var(--ink-2); }
+.legend .sw { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+footer { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 0.8rem; }
+.legend button { font: inherit; color: var(--ink-2); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+.legend button:hover { border-color: var(--muted); }
+.legend button[aria-pressed="false"] { opacity: 0.45; }
+.legend button[aria-pressed="false"] .sw { background: var(--muted) !important; }
+
+/* Wider layout for pages with side-by-side charts. */
+body.wide .topnav-inner, body.wide main, body.wide footer { max-width: 1280px; }
+body.wide main > .note { max-width: none; } /* intro note spans the full page width */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+/* Subgrid keeps matching rows (title, legend, chart) level across the two columns. */
+.pair > .card { margin-top: 0; min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; align-content: start; }
+.pair > .card > * { margin-top: 0; }
+.pair > .card:only-child { grid-column: 1 / -1; } /* a lone curve chart (no real yields) spans the full width */
+.col-label { color: var(--accent); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin: 0 0 4px; }
+@media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
+
+/* Stacked layout: full-width cards, tighter spacing so both history charts fit on one laptop screen. */
+.stack > .card { margin-top: 16px; padding: 14px 20px 8px; }
+.stack .card h2 { margin-bottom: 6px; }
+.stack .card-head { display: block; } /* buttons go on their own line below the title, as on every chart */
+.stack .card-head .legend { margin: 0 0 6px; }
+.stack .col-label { margin: 0; }
+.legend button.reset { border-style: dashed; color: var(--muted); }
+.legend button.reset:hover { color: var(--ink); }
+.legend button.match { border-style: dashed; color: var(--muted); }
+.legend button.match[aria-pressed="false"] { opacity: 1; }
+.legend button.match:hover { color: var(--ink); }
+.legend button.match[aria-pressed="true"] { border-style: solid; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* Comparison page: toggle rows above each chart, and the short-lived "no data" note. */
+.toggle-row { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; }
+.toggle-label { flex: 0 0 76px; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.toggle-row .legend { margin: 0; gap: 6px 8px; }
+/* Macro page indicator buttons: full-strength text (not the faded look of a switched-off line) so they're easy to spot;
+   the selected one in the indicator's orange. */
+/* Wider labels for the indicator rows ("Lagging indicator"); Window and Shift match so the buttons line up. */
+.toggle-label.ind-label { flex-basis: 150px; }
+.ind-legend button[aria-pressed="false"] { opacity: 1; color: var(--ink-2); }
+.ind-legend button[aria-pressed="false"] .sw { background: #eb6834 !important; }
+.ind-legend button[aria-pressed="true"] { border-color: #eb6834; color: #eb6834; font-weight: 600; }
+.ind-legend button.reset[aria-pressed="false"] { color: var(--muted); }
+.ind-legend button.reset[aria-pressed="true"] { border-color: var(--border); color: var(--ink-2); font-weight: 400; }
+/* Macro page lead-lag slider: slider, what the shift means, and the correlation readout. */
+.shift-body { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 0.85rem; color: var(--ink-2); }
+.shift-body input[type="range"] { width: 240px; max-width: 100%; accent-color: #eb6834; }
+/* Lead-lag text and correlation: same size and color (black); the correlation is italic with its number in bold. */
+.shift-text, .corr-text { color: var(--ink); }
+.corr-text { font-style: italic; }
+.shift-row { align-items: center; }
+.legend .dash-sw { display: inline-block; vertical-align: middle; margin-right: 6px; }
+/* Compare page: which selected countries have no line at the picked maturity (space always reserved). */
+.missing-note { text-align: right; font-size: 0.8rem; font-style: italic; color: var(--muted); min-height: 1.3em; margin: 4px 0 0; }
+@media (max-width: 600px) { .toggle-row { flex-direction: column; gap: 4px; } }
+
+/* ---- Landing page only (body.home): brighter palette, full-width hero, large module cards. ---- */
+body.home, body.themed {
+  --navy: #0a1f44;
+  --blue: #1f6feb;
+  --teal: #12b5a6;
+  --coral: #ff7a59;
+  --page: #f3f6fb;
+  --border: rgba(10, 31, 68, 0.10);
+  --accent: #1f6feb;
+}
+@media (prefers-color-scheme: dark) {
+  body.home, body.themed { --page: #0b1220; --card: #131c2e; --border: rgba(255, 255, 255, 0.10); --accent: #5b9bff; }
+}
+body.home .topnav, body.themed .topnav { background: var(--navy); border-bottom: none; }
+body.home .topnav .brand, body.themed .topnav .brand { color: #fff; }
+body.home .topnav a.link, body.themed .topnav a.link { color: rgba(255, 255, 255, 0.72); }
+body.home .topnav a.link:hover, body.home .topnav a.link[aria-current="page"],
+body.themed .topnav a.link:hover, body.themed .topnav a.link[aria-current="page"] { color: #fff; }
+body.home .topnav a.link[aria-current="page"], body.themed .topnav a.link[aria-current="page"] { border-bottom-color: var(--teal); }
+
+.hero { background: linear-gradient(120deg, var(--navy) 0%, #12407f 55%, var(--blue) 100%); color: #fff; }
+.hero-inner { max-width: 1040px; margin: 0 auto; padding: 56px 16px 64px; }
+.hero .eyebrow { color: #7ee8dc; }
+.hero h1 { font-size: 2.6rem; color: #fff; }
+.hero .subtitle { color: rgba(255, 255, 255, 0.85); font-size: 1.15rem; }
+.hero .note { color: rgba(255, 255, 255, 0.75); max-width: none; font-size: 0.95rem; margin: 0; }
+
+body.home main { padding-top: 0; }
+body.home .module-list { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: -32px; }
+body.home .module-card { padding: 0; overflow: hidden; border-radius: 16px; display: flex; flex-direction: column;
+  box-shadow: 0 6px 20px rgba(10, 31, 68, 0.08); transition: transform 0.2s, box-shadow 0.2s; }
+body.home .module-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(10, 31, 68, 0.16); border-color: var(--border); }
+.module-art { height: 170px; padding: 24px 24px 0; }
+.module-art svg { width: 100%; height: 100%; display: block; }
+.mod-yield .module-art { background: linear-gradient(160deg, #e6f0ff, #d3f5f0); }
+.mod-yield .area { fill: rgba(31, 111, 235, 0.15); }
+.mod-yield .line { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mod-yield .line.faint { stroke: var(--teal); stroke-dasharray: 6 6; stroke-width: 3; }
+.mod-macro .module-art { background: linear-gradient(160deg, #fff1ea, #ffe3ec); }
+.mod-macro rect { fill: rgba(255, 122, 89, 0.35); }
+.mod-macro .line { fill: none; stroke: var(--coral); stroke-width: 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+@media (prefers-color-scheme: dark) {
+  .mod-yield .module-art { background: linear-gradient(160deg, #13284d, #0f3a3a); }
+  .mod-macro .module-art { background: linear-gradient(160deg, #3a2018, #3a1828); }
+}
+.module-body { padding: 24px 28px 28px; display: flex; flex-direction: column; flex: 1; }
+body.home .module-card h2 { font-size: 1.5rem; margin-bottom: 8px; }
+body.home .module-card p { font-size: 1rem; line-height: 1.55; flex: 1; }
+.module-cta { margin-top: 20px; font-weight: 600; color: var(--accent); }
+.mod-macro .module-cta { color: #e8603e; }
+body.home .module-card:hover .module-cta { text-decoration: underline; }
+@media (max-width: 600px) { .hero h1 { font-size: 2rem; } .hero-inner { padding: 40px 16px 56px; } }
+
+/* ---- Module pages with the new look (body.themed): navy nav and a slimmer gradient header band. ---- */
+body.wide .hero-inner { max-width: 1280px; }
+body.themed .hero-inner { padding: 32px 16px 36px; }
+body.themed .hero h1 { font-size: 2.2rem; }
+body.themed .hero .subtitle { font-size: 1.05rem; }
+body.themed .hero .note { font-size: 0.9rem; margin: 0 0 10px; }
+.hero .asof { color: rgba(255, 255, 255, 0.65); margin: 0; }
+/* Title on the left, country menu on the right; the menu is a solid white pill so it stands out on the blue band. */
+.hero .title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin: 0 0 8px; }
+.hero .title-row h1 { margin: 0; }
+.hero .country-picker { margin: 0; gap: 10px; font-size: 0.9rem; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
+.hero .country-picker select { appearance: none; -webkit-appearance: none; font-size: 1.05rem; font-weight: 700; color: var(--navy);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%231f6feb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+  border: none; border-radius: 999px; padding: 10px 44px 10px 20px; min-width: 200px;
+  box-shadow: 0 4px 14px rgba(4, 16, 40, 0.28); transition: transform 0.15s, box-shadow 0.15s; }
+.hero .country-picker select:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(4, 16, 40, 0.35); }
+.hero .country-picker select:focus-visible { outline: 3px solid #7ee8dc; outline-offset: 2px; }
+.hero .country-picker option { color: #0a1f44; }
+.hero .intro-list { margin: 0 0 10px; padding-left: 20px; }
+.hero .intro-list li { margin: 2px 0; }
+.hero-lists { display: grid; grid-template-columns: 3fr 7fr; gap: 8px 40px; margin: 4px 0 6px; }
+.hero .list-head { margin: 0 0 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--sans); font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+@media (max-width: 800px) { .hero-lists { grid-template-columns: 1fr; } }
+/* "Note: As of ..." line just above the sources footer, in the same small muted text. */
+.foot-note { max-width: 1040px; margin: 0 auto; padding: 0 16px 6px; color: var(--muted); font-size: 0.8rem; }
+body.wide .foot-note { max-width: 1280px; }

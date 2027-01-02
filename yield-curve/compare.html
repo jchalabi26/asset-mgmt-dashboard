@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Yield Curves</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+</head>
+<body class="wide themed" data-freq="monthly" data-page="compare">
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="../">Asset Management in the Global Economy</a>
+      <a class="link" href="../">Home</a>
+      <a class="link" href="./" aria-current="page">Yield Curve</a>
+      <a class="link" href="../macro/">Growth and Inflation</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="title-row">
+        <h1>Yield Curve Tracker</h1>
+        <label class="country-picker">Country <select id="country"></select></label>
+      </div>
+      <p class="subtitle">Compare countries: yield curves, yield histories and breakeven inflation, several countries per chart.</p>
+      <div class="hero-lists">
+        <div>
+          <p class="list-head">On this page</p>
+          <ul class="note intro-list">
+            <li>Nominal and real yield curves for the countries you pick, today and one year ago</li>
+            <li>Nominal yields for all seven countries, one maturity at a time from 1 to 30 years, over each country's full history</li>
+            <li>Real yields and breakeven inflation for the United States and the United Kingdom</li>
+          </ul>
+        </div>
+        <div>
+          <p class="list-head">How to use</p>
+          <ul class="note intro-list">
+            <li>Use the "Country" menu at the top right to go to a single country's page</li>
+            <li>Click the country buttons above each chart to add or remove countries</li>
+            <li>Press the "Match top chart" button on the other charts to copy the countries picked on the nominal curve chart at the top left</li>
+            <li>Click a maturity button to switch a history chart to that maturity</li>
+            <li>Use the "Current" and "One year ago" buttons to show either curve, or both</li>
+            <li>Press the "U.S. core PCE inflation" button on the breakeven chart to compare breakevens with actual U.S. inflation</li>
+            <li>Hover over a chart to see each line's monthly average; click and drag to zoom in, and double-click to zoom back out</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="pair">
+      <section class="card">
+        <h2 class="card-title">Nominal Yield Curve</h2>
+        <p class="card-sub">Today vs. one year ago</p>
+        <div class="toggle-row"><span class="toggle-label">Countries</span><div class="legend" id="nom-curve-countries"></div></div>
+        <div class="toggle-row"><span class="toggle-label">Show</span><div class="legend" id="nom-curve-show"></div></div>
+        <div id="nom-curve-chart" data-height="360"></div>
+        <p class="asof" id="nom-curve-foot"></p>
+      </section>
+      <section class="card">
+        <h2 class="card-title">Real Yield Curve</h2>
+        <p class="card-sub">Today vs. one year ago</p>
+        <div class="toggle-row"><span class="toggle-label">Countries</span><div class="legend" id="real-curve-countries"></div></div>
+        <div class="toggle-row"><span class="toggle-label">Show</span><div class="legend" id="real-curve-show"></div></div>
+        <div id="real-curve-chart" data-height="360"></div>
+        <p class="asof" id="real-curve-foot"></p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 class="card-title">Nominal Yields, Full History</h2>
+      <div class="toggle-row"><span class="toggle-label">Countries</span><div class="legend" id="nom-countries"></div></div>
+      <div class="toggle-row"><span class="toggle-label">Maturity</span><div class="legend" id="nom-maturities"></div></div>
+      <div id="nom-chart" data-height="440"></div>
+      <p class="asof" id="nom-foot"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Real Yields, Full History</h2>
+      <div class="toggle-row"><span class="toggle-label">Countries</span><div class="legend" id="real-countries"></div></div>
+      <div class="toggle-row"><span class="toggle-label">Maturity</span><div class="legend" id="real-maturities"></div></div>
+      <div id="real-chart" data-height="400"></div>
+      <p class="asof" id="real-foot"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Breakeven Inflation</h2>
+      <div class="toggle-row"><span class="toggle-label">Countries</span><div class="legend" id="be-countries"></div></div>
+      <div class="toggle-row"><span class="toggle-label">Maturity</span><div class="legend" id="be-maturities"></div></div>
+      <div class="toggle-row"><span class="toggle-label">Show</span><div class="legend" id="be-show"></div></div>
+      <div id="be-chart" data-height="400"></div>
+      <p class="asof" id="be-foot"></p>
+    </section>
+  </main>
+
+  <p class="foot-note">Note: the yields are not measured on a common basis, so cross-country comparisons are approximate. The U.S., UK and German series are zero-coupon (spot) yields from fitted curves, while the Australian, Chinese, French and Japanese series are yields to maturity on coupon-paying bonds (constant-maturity yields for France and Japan). Compounding conventions also differ across sources. Small differences in levels between countries can therefore reflect methodology as well as market conditions; each country's page describes its own measure.</p>
+  <footer>
+    Sources: Federal Reserve Board and FRED; Bank of England; Reserve Bank of Australia; Ministry of Finance of China and ChinaBond; Banque de France; Deutsche Bundesbank; Ministry of Finance Japan.
+  </footer>
+
+  <script src="countries.js"></script>
+  <script src="yield-curve.js"></script>
+  <script src="curve-snapshot.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>
